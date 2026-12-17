@@ -72,7 +72,6 @@ public class UsersServiceImpl implements UsersService {
         UsersEntity userEntity = getCurrentUser();
 
         if (!encoder.matches(newPassword.getCurrentPassword(), userEntity.getPassword())) {
-            //  403 Forbidden  401 Unauthorized
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Текущий пароль указан неверно");
         }
 

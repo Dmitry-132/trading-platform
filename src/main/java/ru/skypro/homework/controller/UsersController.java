@@ -23,10 +23,17 @@ public class UsersController {
 
     @GetMapping("/me")
     public ResponseEntity<User> getUser() {
-        log.info("Запрос данных текущего пользователя"
-        + SecurityContextHolder.getContext().getAuthentication().getName()
-        );
-        return ResponseEntity.ok().body(usersService.getUser());
+        log.info("Запрос данных текущего пользователя{}", SecurityContextHolder.getContext().getAuthentication().getName());
+        return ResponseEntity.ok()
+//                .header("Cache-Control",                  //по идее должно сохранить автообновление профиля при замене фото, но только сломало загрузку. в updateUserImage тоже не помогло
+////                        "no-cache"
+////                        + // перед использованием сохраненного ответа спрашивает сервер о его актуальности
+//                                "no-store" // полный запрет браузеру сохранять ответ
+////                                        +
+////                                ", must-revalidate"  // запрет на использование устаревшего ответа, даже в оффлайне
+//                )
+////                .header("Expires", "0") // устанавливает дату истечения срока действия кэша
+                .body(usersService.getUser());
     }
 
     @PatchMapping("/me")

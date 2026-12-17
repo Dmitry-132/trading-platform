@@ -1,7 +1,7 @@
 --liquibase formatted sql
 
 --changeset ds:1
-CREATE TABLE users
+CREATE TABLE IF NOT EXISTS users
 (
     id         SERIAL PRIMARY KEY,
     email      VARCHAR(255) NOT NULL UNIQUE,
@@ -14,7 +14,7 @@ CREATE TABLE users
 );
 
 --changeset ds:2
-CREATE TABLE ads
+CREATE TABLE IF NOT EXISTS ads
 (
     pk          SERIAL PRIMARY KEY,
     author_id   INTEGER       NOT NULL,
@@ -26,7 +26,7 @@ CREATE TABLE ads
 );
 
 --changeset ds:3
-CREATE TABLE comments
+CREATE TABLE IF NOT EXISTS comments
 (
     pk         SERIAL PRIMARY KEY,
     ad_id      INTEGER NOT NULL,
@@ -36,3 +36,6 @@ CREATE TABLE comments
     CONSTRAINT fk_comments_ad FOREIGN KEY (ad_id) REFERENCES ads (pk) ON DELETE CASCADE,
     CONSTRAINT fk_comments_author FOREIGN KEY (author_id) REFERENCES users (id) ON DELETE CASCADE
 );
+--changeset ds:4
+COMMENT ON COLUMN users.role IS 'Роль пользователя: USER или ADMIN';
+COMMENT ON TABLE ads IS 'Объявления';

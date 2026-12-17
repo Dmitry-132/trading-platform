@@ -11,6 +11,11 @@ import ru.skypro.homework.model.CommentsEntity;
 import ru.skypro.homework.model.UsersEntity;
 import ru.skypro.homework.repositories.UsersRepository;
 
+/**
+ * Сервис для проверки прав доступа.
+ * <p> Используется в следующих классах: <p> {@link ru.skypro.homework.service.impl.CommentsServiceImpl}
+ * <p> {@link ru.skypro.homework.service.impl.AdsServiceImpl}
+ */
 @Service
 @RequiredArgsConstructor
 public class PermissionService {

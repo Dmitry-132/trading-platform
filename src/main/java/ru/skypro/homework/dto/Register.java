@@ -19,10 +19,16 @@ public class Register {
 
     @Size(min = 8, max = 16)
     private String password;
-
+    /**
+     * Расхождения на стороне инструкции openapi.yaml
+     * <p> Минимальный размер данного поля в {@link ru.skypro.homework.dto.UpdateUser} равен 3
+     */
     @Size(min = 2, max = 16)
     private String firstName;
-
+    /**
+     * Расхождения на стороне инструкции openapi.yaml
+     * <p> Минимальный размер данного поля в {@link ru.skypro.homework.dto.UpdateUser} равен 3
+     */
     @Size(min = 2, max = 16)
     private String lastName;
 

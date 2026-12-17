@@ -13,10 +13,16 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateUser {
-
+    /**
+     * Расхождения на стороне инструкции openapi.yaml
+     * <p> Минимальный размер данного поля в {@link ru.skypro.homework.dto.Register} равен 2
+     */
     @Size(min = 3, max = 10)
     private String firstName;
-
+    /**
+     * Расхождения на стороне инструкции openapi.yaml
+     * <p> Минимальный размер данного поля в {@link ru.skypro.homework.dto.Register} равен 2
+     */
     @Size(min = 3, max = 10)
     private String lastName;
 
